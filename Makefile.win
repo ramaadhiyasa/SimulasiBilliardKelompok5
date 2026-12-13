@@ -1,0 +1,61 @@
+# Project: SimulasiBilliardMinggu14
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = main.o Ball.o Cue.o Game.o GameMenu.o HUD.o Physics.o Player.o RuleManager.o Table.o Audio.o UI.o
+LINKOBJ  = main.o Ball.o Cue.o Game.o GameMenu.o HUD.o Physics.o Player.o RuleManager.o Table.o Audio.o UI.o
+LIBS     = -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib" -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc -L"C:/SFML-2.4.2/lib" -lsfml-graphics -lsfml-window -lsfml-audio -lsfml-system
+INCS     = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"C:/SFML-2.4.2/include"
+CXXINCS  = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++" -I"C:/SFML-2.4.2/include"
+BIN      = SimulasiBilliardMinggu14.exe
+CXXFLAGS = $(CXXINCS) -std=c++11
+CFLAGS   = $(INCS) 
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+main.o: main.cpp
+	$(CPP) -c main.cpp -o main.o $(CXXFLAGS)
+
+Ball.o: Ball.cpp
+	$(CPP) -c Ball.cpp -o Ball.o $(CXXFLAGS)
+
+Cue.o: Cue.cpp
+	$(CPP) -c Cue.cpp -o Cue.o $(CXXFLAGS)
+
+Game.o: Game.cpp
+	$(CPP) -c Game.cpp -o Game.o $(CXXFLAGS)
+
+GameMenu.o: GameMenu.cpp
+	$(CPP) -c GameMenu.cpp -o GameMenu.o $(CXXFLAGS)
+
+HUD.o: HUD.cpp
+	$(CPP) -c HUD.cpp -o HUD.o $(CXXFLAGS)
+
+Physics.o: Physics.cpp
+	$(CPP) -c Physics.cpp -o Physics.o $(CXXFLAGS)
+
+Player.o: Player.cpp
+	$(CPP) -c Player.cpp -o Player.o $(CXXFLAGS)
+
+RuleManager.o: RuleManager.cpp
+	$(CPP) -c RuleManager.cpp -o RuleManager.o $(CXXFLAGS)
+
+Table.o: Table.cpp
+	$(CPP) -c Table.cpp -o Table.o $(CXXFLAGS)
+
+Audio.o: Audio.cpp
+	$(CPP) -c Audio.cpp -o Audio.o $(CXXFLAGS)
+
+UI.o: UI.cpp
+	$(CPP) -c UI.cpp -o UI.o $(CXXFLAGS)
